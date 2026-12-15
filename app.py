@@ -32,7 +32,9 @@ html, body, [class*="css"], .stApp { font-family: 'Cairo', -apple-system, 'Segoe
 header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"],
 [data-testid="stStatusWidget"], #MainMenu, footer, .stDeployButton,
 [data-testid="stAppDeployButton"], [data-testid="manage-app-button"],
-[data-testid="baseButton-headerNoPadding"], [data-testid="stMainMenu"] {
+[data-testid="baseButton-headerNoPadding"], [data-testid="stMainMenu"],
+[class*="_viewerBadge_"], [class*="_profileContainer_"],
+a[href^="https://share.streamlit.io/"], [data-testid="stAppViewBlockContainer"] > div:has(> a[href*="streamlit.io"]) {
   display:none !important; visibility:hidden !important; height:0 !important;
 }
 
