@@ -25,7 +25,7 @@ components.html("""<script>
       var d=top.document;
       if(!d.getElementById('dnx')){
         var s=d.createElement('style'); s.id='dnx';
-        s.textContent='[class*="viewerBadge"],[class*="profileContainer"],[class*="stateContainer"],[class*="viewerBadgeContainer"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;height:0!important;width:0!important;overflow:hidden!important}';
+        s.textContent='[class*="viewerBadge"],[class*="profileContainer"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;height:0!important;width:0!important;overflow:hidden!important}';
         (d.head||d.documentElement).appendChild(s);
       }
       var els=d.querySelectorAll('[class*="viewerBadge"],[class*="profileContainer"]');
@@ -54,7 +54,6 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 a[href^="https://share.streamlit.io/"] {
   display:none !important; visibility:hidden !important; height:0 !important;
 }
-[class*="_stateContainer_"] { display:none !important; }
 
 /* hero */
 .hero { text-align:center; padding: 26px 0 26px 0; }
