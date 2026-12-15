@@ -113,6 +113,13 @@ a[href^="https://share.streamlit.io/"] {
 [data-testid="stFileUploaderDropzone"] button { background:#16222e !important; color:#e8eef3 !important; border:1px solid #26333f !important; border-radius:8px !important; }
 [data-testid="stFileUploaderDropzone"] small, [data-testid="stFileUploaderDropzone"] span { color:#7c8b9a !important; }
 
+/* csv hint + uploader text */
+.csvhint { margin-top:18px; color:#8b9bad; font-size:12.5px; direction:rtl; text-align:right; line-height:1.7; }
+.csvhint .cols { display:block; color:#5d6b7a; font-size:11.5px; direction:ltr; text-align:right; letter-spacing:.2px; margin-top:2px; }
+[data-testid="stFileUploaderDropzoneInstructions"] { display:none !important; }
+[data-testid="stFileUploaderDropzone"] button { font-size:0 !important; }
+[data-testid="stFileUploaderDropzone"] button::after { content:"اختر ملفاً"; font-size:13px; font-weight:600; color:#e8eef3; }
+
 /* verdict */
 .verdict { display:inline-block; border-radius:10px; padding:10px 16px; font-size:14px; font-weight:700; }
 .verdict.bad { background:#2a1113; border:1px solid #6b2026; color:#ff8b95; }
@@ -261,7 +268,8 @@ if _go:
     st.markdown(f'<div style="margin:14px 0 16px 0"><span class="verdict {kind}">{label} · احتمال الهجوم {p:.1f}%</span></div>',
                 unsafe_allow_html=True)
 
-st.markdown('<div style="margin-top:18px;color:#8b9bad;font-size:12px;direction:rtl;text-align:right">أو ارفع ملف CSV بالأعمدة: protocol, duration, src_bytes, dst_bytes, src_pkts, dst_pkts</div>',
+st.markdown('<div class="csvhint">أو ارفع ملف CSV بالأعمدة التالية'
+            '<span class="cols">protocol · duration · src_bytes · dst_bytes · src_pkts · dst_pkts</span></div>',
             unsafe_allow_html=True)
 with st.container(key="uploader"):
     up = st.file_uploader("", type=["csv"], label_visibility="collapsed")
