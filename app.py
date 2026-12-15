@@ -79,8 +79,8 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 .sect-note { font-size:12px; color:#6b7c8d; font-weight:300; }
 
 /* detector panel */
-.panel { background:#0b1017; border:1px solid #1d2a36; border-radius:18px; padding:22px 24px 8px 24px; margin-top:14px; direction:rtl; }
-.panel .stSelectbox label, .panel .stNumberInput label { color:#8b9bad !important; font-size:12px !important; font-weight:400 !important; }
+[data-testid="stVerticalBlockBorderWrapper"] { background:#0b1017 !important; border:1px solid #1d2a36 !important; border-radius:18px !important; padding:18px 20px !important; }
+[data-testid="stVerticalBlockBorderWrapper"] label { color:#8b9bad !important; font-size:12px !important; font-weight:400 !important; }
 .stSelectbox div[data-baseweb="select"] > div { background:#0f1620 !important; border:1px solid #1d2a36 !important; border-radius:10px !important; color:#e8eef3 !important; }
 .stNumberInput input { background:#0f1620 !important; border:1px solid #1d2a36 !important; border-radius:10px !important; color:#e8eef3 !important; }
 .stButton button {
@@ -189,17 +189,19 @@ q = st.text_input("", value=_q0,
 st.markdown(search(q), unsafe_allow_html=True)
 
 st.markdown("""<div class="sect"><span class="sect-title">فحص تدفق الشبكة</span>
-<span class="sect-note">NSL-KDD · UNSW-NB15 · CICIDS2017 · Bot-IoT</span></div>
-<div class="panel">""", unsafe_allow_html=True)
-c1, c2, c3 = st.columns(3)
-proto = c1.selectbox("البروتوكول", ["tcp", "udp", "icmp", "other"])
-dur = c2.number_input("المدة (ثانية)", value=1.2, min_value=0.0, format="%.3f")
-srcb = c3.number_input("بايتات المرسل", value=400, min_value=0)
-c4, c5, c6 = st.columns(3)
-dstb = c4.number_input("بايتات المستقبل", value=1200, min_value=0)
-srcp = c5.number_input("حزم المرسل", value=6, min_value=0)
-dstp = c6.number_input("حزم المستقبل", value=8, min_value=0)
-if st.button("افحص التدفق"):
+<span class="sect-note">NSL-KDD · UNSW-NB15 · CICIDS2017 · Bot-IoT</span></div>""", unsafe_allow_html=True)
+_panel = st.container(border=True)
+with _panel:
+    c1, c2, c3 = st.columns(3)
+    proto = c1.selectbox("البروتوكول", ["tcp", "udp", "icmp", "other"])
+    dur = c2.number_input("المدة (ثانية)", value=1.2, min_value=0.0, format="%.3f")
+    srcb = c3.number_input("بايتات المرسل", value=400, min_value=0)
+    c4, c5, c6 = st.columns(3)
+    dstb = c4.number_input("بايتات المستقبل", value=1200, min_value=0)
+    srcp = c5.number_input("حزم المرسل", value=6, min_value=0)
+    dstp = c6.number_input("حزم المستقبل", value=8, min_value=0)
+    _go = st.button("افحص التدفق")
+if _go:
     row = pd.DataFrame([{"protocol": proto, "duration": dur, "src_bytes": srcb, "dst_bytes": dstb,
                          "src_pkts": srcp, "dst_pkts": dstp, "service": "other", "state": "other"}])
     p = float(predict_frame(row)["attack_probability_%"].iloc[0])
@@ -209,7 +211,8 @@ if st.button("افحص التدفق"):
 
 st.markdown('<div style="margin-top:18px;color:#8b9bad;font-size:12px;direction:rtl;text-align:right">أو ارفع ملف CSV بالأعمدة: protocol, duration, src_bytes, dst_bytes, src_pkts, dst_pkts</div>',
             unsafe_allow_html=True)
-up = st.file_uploader("", type=["csv"], label_visibility="collapsed")
+with st.container(border=True):
+    up = st.file_uploader("", type=["csv"], label_visibility="collapsed")
 if up is not None:
     out = predict_frame(pd.read_csv(up))
     n = int((out["prediction"] == "attack").sum())
@@ -218,8 +221,6 @@ if up is not None:
     st.dataframe(out.head(200), use_container_width=True)
     st.download_button("تحميل النتيجة CSV", out.to_csv(index=False).encode("utf-8-sig"),
                        "darknode_predictions.csv", "text/csv")
-st.markdown('</div>', unsafe_allow_html=True)
-
 st.markdown(f"""<div class="foot">
 <b>المكتبة</b> · MITRE ATT&amp;CK {COUNTS.get('MITRE ATT&CK',0):,} · CAPEC {COUNTS.get('MITRE CAPEC',0):,} · CWE {COUNTS.get('MITRE CWE',0):,}<br>
 <b>الموديل</b> · Random Forest · دقة 96.8% · Precision 97.8% · Recall 97.1% · ROC-AUC 0.996 · 190,382 سجل هجوم<br>
