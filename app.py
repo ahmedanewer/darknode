@@ -17,7 +17,24 @@ TOTAL = len(LIB)
 st.set_page_config(page_title="DARKnode", page_icon="favicon.png", layout="centered")
 
 components.html("""<script>
-(function(){var w=window;for(var i=0;i<4;i++){try{if(w.parent&&w.parent.document){w.parent.document.title='DARKnode';w=w.parent;}else{break;}}catch(e){break;}}})();
+(function(){
+  var top=window;
+  for(var i=0;i<4;i++){try{if(top.parent&&top.parent.document&&top.parent.document!==top.document){top=top.parent;}else{break;}}catch(e){break;}}
+  function hide(){
+    try{
+      var d=top.document;
+      if(!d.getElementById('dnx')){
+        var s=d.createElement('style'); s.id='dnx';
+        s.textContent='[class*="viewerBadge"],[class*="profileContainer"],[class*="stateContainer"],[class*="viewerBadgeContainer"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;height:0!important;width:0!important;overflow:hidden!important}';
+        (d.head||d.documentElement).appendChild(s);
+      }
+      var els=d.querySelectorAll('[class*="viewerBadge"],[class*="profileContainer"]');
+      for(var j=0;j<els.length;j++){els[j].style.setProperty('display','none','important');}
+    }catch(e){}
+  }
+  hide(); setTimeout(hide,300); setTimeout(hide,1200); setTimeout(hide,3000);
+  setInterval(hide,2500);
+})();
 </script>""", height=0)
 
 CSS = """
@@ -106,6 +123,25 @@ a[href^="https://share.streamlit.io/"] {
 .foot { margin-top:46px; padding-top:18px; border-top:1px solid #141f2a; direction:rtl; text-align:right;
         font-size:11.5px; color:#5d6b7a; line-height:2.1; font-weight:300; }
 .foot b { color:#8b9bad; font-weight:600; }
+
+/* phone */
+@media (max-width: 640px) {
+  .block-container { padding-left:14px !important; padding-right:14px !important; padding-top:1.4rem !important; }
+  .hero { padding:14px 0 18px 0; }
+  .wordmark { font-size:34px; }
+  .tagline { font-size:13px; margin-top:8px; line-height:1.7; }
+  .rule { margin:4px 0 16px 0; }
+  .stTextInput input { font-size:15px !important; padding:13px 15px !important; }
+  .card { padding:18px 16px 16px 16px; border-radius:14px; }
+  .card-top { flex-wrap:wrap; gap:10px; }
+  .name-ar { font-size:20px; }
+  .name-en { font-size:12.5px; }
+  .sec-body { font-size:13.5px; line-height:1.95; }
+  .sect { margin:28px 0 4px 0; gap:8px; flex-wrap:wrap; }
+  .sect-note { font-size:11px; }
+  .foot { font-size:11px; }
+  .verdict { font-size:13px; }
+}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -195,7 +231,7 @@ def predict_frame(df):
 
 st.markdown(f"""<div class="hero">
   <div class="wordmark">DARK<span>node</span></div>
-  <div class="tagline">مكتبة هجمات وكاشف اختراق · {TOTAL:,} مدخل من كتالوجات MITRE الرسمية</div>
+  <div class="tagline">اعرف الهجوم قبل أن يصل</div>
 </div>
 <div class="rule"></div>""", unsafe_allow_html=True)
 
