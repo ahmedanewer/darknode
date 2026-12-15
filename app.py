@@ -79,8 +79,8 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 .sect-note { font-size:12px; color:#6b7c8d; font-weight:300; }
 
 /* detector panel */
-.st-key-detector [data-testid="stVerticalBlockBorderWrapper"], .st-key-uploader [data-testid="stVerticalBlockBorderWrapper"] {
-  background:#0b1017 !important; border:1px solid #1d2a36 !important; border-radius:18px !important; padding:18px 20px !important;
+.st-key-detector, .st-key-uploader {
+  background:#0b1017 !important; border:1px solid #1d2a36 !important; border-radius:18px !important; padding:16px 20px !important;
 }
 .st-key-detector label, .st-key-uploader label { color:#8b9bad !important; font-size:12px !important; font-weight:400 !important; }
 .stSelectbox div[data-baseweb="select"] > div { background:#0f1620 !important; border:1px solid #1d2a36 !important; border-radius:10px !important; color:#e8eef3 !important; }
@@ -192,7 +192,7 @@ st.markdown(search(q), unsafe_allow_html=True)
 
 st.markdown("""<div class="sect"><span class="sect-title">فحص تدفق الشبكة</span>
 <span class="sect-note">NSL-KDD · UNSW-NB15 · CICIDS2017 · Bot-IoT</span></div>""", unsafe_allow_html=True)
-_panel = st.container(border=True, key="detector")
+_panel = st.container(key="detector")
 with _panel:
     c1, c2, c3 = st.columns(3)
     proto = c1.selectbox("البروتوكول", ["tcp", "udp", "icmp", "other"])
@@ -213,7 +213,7 @@ if _go:
 
 st.markdown('<div style="margin-top:18px;color:#8b9bad;font-size:12px;direction:rtl;text-align:right">أو ارفع ملف CSV بالأعمدة: protocol, duration, src_bytes, dst_bytes, src_pkts, dst_pkts</div>',
             unsafe_allow_html=True)
-with st.container(border=True, key="uploader"):
+with st.container(key="uploader"):
     up = st.file_uploader("", type=["csv"], label_visibility="collapsed")
 if up is not None:
     out = predict_frame(pd.read_csv(up))
