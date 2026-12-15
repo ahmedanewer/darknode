@@ -120,8 +120,12 @@ def clean_txt(t):
     t = re.sub(r"STEP:\s*\d+\s*:\s*PHASE\s*:[^:]*:\s*DESCRIPTION\s*:", "\n", str(t))
     t = re.sub(r"\bTECHNIQUE\s*:", "\n", t)
     t = re.sub(r"\(Citation:[^)]*\)", "", t)
-    t = re.sub(r"\n{3,}", "\n\n", t)
-    return t.strip()
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    if t.endswith("…") or t.endswith("..."):
+        cut = max(t.rfind(". "), t.rfind("؟ "), t.rfind("! "))
+        if cut > 180:
+            t = t[:cut + 1]
+    return t
 
 def card(e):
     rel = [r for r in e.get("related", []) if r in BY_ID][:5]
