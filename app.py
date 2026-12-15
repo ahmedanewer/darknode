@@ -136,3 +136,5 @@ st.markdown(f"""<div class="foot">
 المكتبة مبنية من كتالوجات MITRE الرسمية: ATT&CK {COUNTS.get('MITRE ATT&CK',0)} تقنية وتقنية فرعية · CAPEC {COUNTS.get('MITRE CAPEC',0)} نمط · CWE {COUNTS.get('MITRE CWE',0)} ضعف.
 الموديل مدرَّب على 190,382 سجل هجوم من 4 داتاسِت عامة، دقته 96.8% على بيانات محجوزة. أداة تعليمية، مش بديل عن نظام حماية حقيقي.
 </div>""", unsafe_allow_html=True)
+
+# deploy trigger: 20261215T162612
