@@ -237,7 +237,7 @@ st.markdown(f"""<div class="hero">
 
 _q0 = st.query_params.get("q", "") if hasattr(st, "query_params") else ""
 q = st.text_input("", value=_q0,
-                  placeholder="ابحث باسم الهجوم بالعربي أو الإنجليزي، أو برقم المدخل: T1566 / CAPEC-98 / CWE-79",
+                  placeholder="ابحث باسم الهجوم أو برقمه، مثل T1566",
                   label_visibility="collapsed")
 st.markdown(search(q), unsafe_allow_html=True)
 
