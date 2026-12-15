@@ -34,9 +34,10 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 [data-testid="stAppDeployButton"], [data-testid="manage-app-button"],
 [data-testid="baseButton-headerNoPadding"], [data-testid="stMainMenu"],
 [class*="_viewerBadge_"], [class*="_profileContainer_"],
-a[href^="https://share.streamlit.io/"], [data-testid="stAppViewBlockContainer"] > div:has(> a[href*="streamlit.io"]) {
+a[href^="https://share.streamlit.io/"] {
   display:none !important; visibility:hidden !important; height:0 !important;
 }
+[class*="_stateContainer_"] { display:none !important; }
 
 /* hero */
 .hero { text-align:center; padding: 26px 0 26px 0; }
