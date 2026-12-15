@@ -12,14 +12,23 @@ LIB = json.load(open(os.path.join(HERE, "library.json"), encoding="utf-8"))
 BY_ID = {e["id"]: e for e in LIB}
 COUNTS = {s: sum(1 for e in LIB if e["source"] == s) for s in sorted({e["source"] for e in LIB})}
 
-st.set_page_config(page_title="DARKnode", page_icon="🛡️", layout="centered")
+st.set_page_config(page_title="DARKnode", page_icon="favicon.png", layout="centered")
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
 html, body, [class*="css"] { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
 .stApp { background: #070a0f; color: #e6edf3; }
-.block-container { max-width: 980px; padding-top: 2.2rem; }
+.block-container { max-width: 980px; }
+/* hide host chrome so the page reads as a finished product */
+header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"],
+[data-testid="stStatusWidget"], #MainMenu, footer, .stDeployButton,
+[data-testid="stAppDeployButton"], [data-testid="manage-app-button"], [data-testid="baseButton-headerNoPadding"] {
+  display: none !important; visibility: hidden !important; height: 0 !important;
+}
+.stApp { padding-top: 0 !important; }
+.block-container { padding-top: 1.6rem !important; }
+
 h1, h2, h3, h4, p, li, span, label { color: #e6edf3 !important; }
 input, textarea { background:#0a0f15 !important; color:#e6edf3 !important; }
 .stTextInput input, .stNumberInput input { border:1px solid #1c2733 !important; border-radius:10px !important; }
