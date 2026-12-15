@@ -158,8 +158,7 @@ def card(e):
 def search(q):
     q = (q or "").strip()
     if not q:
-        return ('<div class="empty">اكتب اسم هجوم بالعربي أو الإنجليزي، أو رقم مدخل مثل '
-                'T1566 أو CAPEC-98 أو CWE-79.</div>')
+        return ""
     ql, qa = q.lower(), ar(q)
     scored = []
     for e in LIB:
