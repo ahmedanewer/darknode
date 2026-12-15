@@ -114,6 +114,14 @@ def ar(s):
     s = s.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
     return s.lower().strip()
 
+def clean_txt(t):
+    if not t:
+        return t
+    t = re.sub(r"STEP:\s*\d+\s*:\s*PHASE\s*:[^:]*:\s*DESCRIPTION\s*:", "\n", str(t))
+    t = re.sub(r"\bTECHNIQUE\s*:", "\n", t)
+    t = re.sub(r"\n{3,}", "\n\n", t)
+    return t.strip()
+
 def card(e):
     rel = [r for r in e.get("related", []) if r in BY_ID][:5]
     rel_html = "".join(f'<span class="rel">{r} · {BY_ID[r]["name_en"]}</span>' for r in rel)
@@ -131,10 +139,10 @@ def card(e):
     </div>
     <div class="badges">{badges}</div>
   </div>
-  <div class="sec"><div class="sec-label">التعريف</div><p class="sec-body">{e.get('definition_ar') or e.get('definition') or '—'}</p></div>
-  <div class="sec"><div class="sec-label">{'كيف يعمل' if e.get('how_it_works_ar') else 'الوصف التفصيلي (النص الرسمي)'}</div><p class="sec-body">{e.get('how_it_works_ar') or e.get('how_it_works') or '—'}</p></div>
-  <div class="sec"><div class="sec-label">علامات الكشف في السجلات</div><p class="sec-body">{e.get('detection_ar') or e.get('detection') or '—'}</p></div>
-  <div class="sec"><div class="sec-label">الحماية والتصدي</div><p class="sec-body">{e.get('defense_ar') or e.get('defense') or '—'}</p></div>
+  <div class="sec"><div class="sec-label">التعريف</div><p class="sec-body">{clean_txt(e.get('definition_ar') or e.get('definition')) or '—'}</p></div>
+  <div class="sec"><div class="sec-label">{'كيف يعمل' if e.get('how_it_works_ar') else 'الوصف التفصيلي (النص الرسمي)'}</div><p class="sec-body">{(clean_txt(e.get('how_it_works_ar') or e.get('how_it_works')) or '—').replace(chr(10), '<br>')}</p></div>
+  <div class="sec"><div class="sec-label">علامات الكشف في السجلات</div><p class="sec-body">{clean_txt(e.get('detection_ar') or e.get('detection')) or '—'}</p></div>
+  <div class="sec"><div class="sec-label">الحماية والتصدي</div><p class="sec-body">{clean_txt(e.get('defense_ar') or e.get('defense')) or '—'}</p></div>
   {f'<div class="related">{rel_html}</div>' if rel_html else ''}
   <div class="src">{e['source']} · <a href="{e['url']}" target="_blank">{e['url']}</a></div>
 </div>"""
