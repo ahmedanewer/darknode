@@ -119,6 +119,7 @@ def clean_txt(t):
         return t
     t = re.sub(r"STEP:\s*\d+\s*:\s*PHASE\s*:[^:]*:\s*DESCRIPTION\s*:", "\n", str(t))
     t = re.sub(r"\bTECHNIQUE\s*:", "\n", t)
+    t = re.sub(r"\(Citation:[^)]*\)", "", t)
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t.strip()
 
