@@ -3,6 +3,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 from features import engineer, to_matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,6 +29,11 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 }
 .stApp { padding-top: 0 !important; }
 .block-container { padding-top: 1.6rem !important; }
+[data-testid="stFileUploaderDropzone"] { background:#0b1017 !important; border:1px dashed #26333f !important; }
+[data-testid="stFileUploaderDropzone"] button, [data-testid="stBaseButton-secondary"] {
+  background:#00e0a4 !important; color:#04120d !important; border:none !important; font-weight:700 !important;
+}
+[data-testid="stFileUploaderDropzone"] small, [data-testid="stFileUploaderDropzone"] span { color:#8fa3b8 !important; }
 
 h1, h2, h3, h4, p, li, span, label { color: #e6edf3 !important; }
 input, textarea { background:#0a0f15 !important; color:#e6edf3 !important; }
@@ -108,6 +114,10 @@ def predict_frame(df):
     out["attack_probability_%"] = np.round(p * 100, 2)
     out["confidence_%"] = np.round(np.maximum(p, 1 - p) * 100, 2)
     return out
+
+components.html("""<script>
+(function(){var w=window;for(var i=0;i<4;i++){try{if(w.parent&&w.parent.document){w.parent.document.title='DARKnode';w=w.parent;}else{break;}}catch(e){break;}}})();
+</script>""", height=0)
 
 st.markdown(f"""<div class="dn-head">
 <div class="dn-title">DARK<span>node</span></div>
